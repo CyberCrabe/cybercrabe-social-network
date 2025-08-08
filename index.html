@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSM - Cybercrabe Social Media</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">CSM - Cybercrabe Social Media</a>
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item d-flex align-items-center">
+                    <div class="avatar bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center me-2" id="userAvatar">YV</div>
+                    <div>
+                        <div id="userName">Youva</div>
+                        <div id="userStatus" class="text-success small">En ligne</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-lg-3 mb-4">
+                <div class="card">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item active" onclick="showView('feed')"><i class="fas fa-home me-2"></i>Fil d'actualité</li>
+                        <li class="list-group-item" onclick="showView('network')"><i class="fas fa-users me-2"></i>Réseau</li>
+                        <li class="list-group-item" onclick="showView('messages')"><i class="fas fa-envelope me-2"></i>Messages</li>
+                    </ul>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Utilisateurs en ligne</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="onlineUsers" class="list-group">
+                            <div class="list-group-item list-group-item-action d-flex align-items-center">
+                                <div class="avatar bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center me-3">JD</div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold">John Doe</div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-primary">Message</button>
+                            </div>
+                            <div class="list-group-item list-group-item-action d-flex align-items-center">
+                                <div class="avatar bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center me-3">JA</div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold">Jane Austen</div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-primary">Message</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div id="contentContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="chatModal" tabindex="-1" aria-labelledby="chatModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="chatModalTitle">Chat</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="max-height: 400px; overflow-y: auto;" id="chatMessages"></div>
+                <div class="modal-footer">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="messageInput" placeholder="Tapez votre message...">
+                        <input type="file" id="fileInput" accept="image/*,audio/*" style="display: none;">
+                        <button class="btn btn-outline-secondary" type="button" onclick="document.getElementById('fileInput').click();"><i class="fas fa-paperclip"></i></button>
+                        <button class="btn btn-primary" type="button" onclick="sendMessage()">Envoyer</button>
+                    </div>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="toggleTelegramRelay()">Toggle Telegram</button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="toggleEncryption()">Toggle Encryption</button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="toggleAnonymousMode()">Toggle Anonymous</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
